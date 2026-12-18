@@ -1,0 +1,198 @@
+<nav class="vizar-navbar d-flex align-items-center mb-4">
+  <div class="vizar-brand me-4">
+    <i class="bi bi-eyeglasses fs-4"></i>
+    <span>Óptica Vizar</span>
+  </div>
+
+  <div class="d-flex gap-1">
+    <a class="vizar-nav-link" routerLink="/monturas">
+      <i class="bi bi-box-seam me-1"></i> Monturas
+    </a>
+    <a class="vizar-nav-link active" routerLink="/clientes">
+      <i class="bi bi-people me-1"></i> Clientes
+    </a>
+    <a class="vizar-nav-link" routerLink="/pedidos">
+      <i class="bi bi-receipt me-1"></i> Pedidos
+    </a>
+  </div>
+
+  <div class="ms-auto d-flex align-items-center gap-3">
+    <span class="text-muted small d-none d-md-inline">
+      <i class="bi bi-person-circle me-1"></i>{{ usuarioNombre }}
+    </span>
+    <button class="btn btn-outline-secondary btn-sm rounded-3" (click)="cerrarSesion()">
+      <i class="bi bi-box-arrow-right me-1"></i> Salir
+    </button>
+  </div>
+</nav>
+
+<div class="container pb-5" style="max-width: 1120px;">
+  <!-- Cabecera -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <h4 class="fw-bold mb-1" style="letter-spacing: -0.02em;">Directorio de Clientes</h4>
+      <p class="text-muted small mb-0">Administra datos de contacto y documentos de tus clientes.</p>
+    </div>
+    <button class="btn-vizar" (click)="abrirNuevo()">
+      <i class="bi bi-plus-lg me-1"></i> Nuevo cliente
+    </button>
+  </div>
+
+  <div *ngIf="errorMensaje" class="alert alert-danger border-0 rounded-3 py-2 small">
+    <i class="bi bi-exclamation-circle me-1"></i>{{ errorMensaje }}
+  </div>
+  <div *ngIf="exitoMensaje" class="alert alert-success border-0 rounded-3 py-2 small">
+    <i class="bi bi-check-circle me-1"></i>{{ exitoMensaje }}
+  </div>
+
+  <!-- Formulario crear / editar -->
+  <div *ngIf="mostrarFormulario" class="vizar-card p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h6 class="fw-bold mb-0">
+        {{ editandoId ? 'Editar cliente' : 'Registrar nuevo cliente' }}
+      </h6>
+      <button type="button" class="btn-close" (click)="cancelar()"></button>
+    </div>
+
+    <form (ngSubmit)="guardar()" class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">DNI</label>
+        <input
+          type="text"
+          class="form-control"
+          name="dni"
+          [(ngModel)]="form.dni"
+          placeholder="Ej. 71234567"
+          maxlength="15"
+          required
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Nombres</label>
+        <input
+          type="text"
+          class="form-control"
+          name="nombres"
+          [(ngModel)]="form.nombres"
+          placeholder="Ej. María"
+          required
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Apellidos</label>
+        <input
+          type="text"
+          class="form-control"
+          name="apellidos"
+          [(ngModel)]="form.apellidos"
+          placeholder="Ej. Pérez Rojas"
+          required
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Teléfono</label>
+        <input
+          type="text"
+          class="form-control"
+          name="telefono"
+          [(ngModel)]="form.telefono"
+          placeholder="Ej. 987654321"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Correo</label>
+        <input
+          type="email"
+          class="form-control"
+          name="correo"
+          [(ngModel)]="form.correo"
+          placeholder="cliente@correo.com"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Dirección</label>
+        <input
+          type="text"
+          class="form-control"
+          name="direccion"
+          [(ngModel)]="form.direccion"
+          placeholder="Ej. Av. Larco 450"
+        />
+      </div>
+      <div class="col-12 d-flex gap-2 justify-content-end pt-2">
+        <button type="button" class="btn btn-light border" (click)="cancelar()">Cancelar</button>
+        <button type="submit" class="btn-vizar-accent">
+          <i class="bi bi-check2 me-1"></i>{{ editandoId ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Buscador -->
+  <div class="vizar-card p-3 mb-3">
+    <form (ngSubmit)="cargarClientes()" class="d-flex flex-wrap gap-2">
+      <div class="input-group flex-grow-1" style="min-width: 240px;">
+        <span class="input-group-text bg-white border-end-0 text-muted">
+          <i class="bi bi-search"></i>
+        </span>
+        <input
+          type="text"
+          class="form-control border-start-0"
+          name="busqueda"
+          [(ngModel)]="busqueda"
+          placeholder="Buscar por DNI, nombre o apellido..."
+        />
+      </div>
+      <button type="submit" class="btn-vizar">Buscar</button>
+      <button type="button" class="btn btn-light border" (click)="limpiarBusqueda()">Limpiar</button>
+    </form>
+  </div>
+
+  <!-- Tabla -->
+  <div class="vizar-card overflow-hidden">
+    <div class="table-responsive">
+      <table class="table vizar-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>DNI</th>
+            <th>Cliente</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+            <th>Dirección</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="cargando">
+            <td colspan="6" class="text-center py-5 text-muted">
+              <div class="spinner-border spinner-border-sm me-2"></div> Cargando clientes...
+            </td>
+          </tr>
+          <tr *ngIf="!cargando && clientes.length === 0">
+            <td colspan="6" class="text-center py-5 text-muted">
+              No hay clientes registrados con ese filtro.
+            </td>
+          </tr>
+          <tr *ngFor="let c of clientes">
+            <td class="text-muted small fw-semibold">{{ c.dni }}</td>
+            <td>
+              <div class="fw-semibold">{{ c.nombres }} {{ c.apellidos }}</div>
+            </td>
+            <td>{{ c.telefono || '—' }}</td>
+            <td class="small text-muted">{{ c.correo || '—' }}</td>
+            <td class="small">{{ c.direccion || '—' }}</td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-light border me-1" title="Editar" (click)="editar(c)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn btn-sm btn-light border text-danger" title="Eliminar" (click)="eliminar(c)">
+                <i class="bi bi-trash3"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+        

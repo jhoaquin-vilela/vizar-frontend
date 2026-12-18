@@ -1,0 +1,278 @@
+<nav class="vizar-navbar d-flex align-items-center mb-4">
+  <div class="vizar-brand me-4">
+    <i class="bi bi-eyeglasses fs-4"></i>
+    <span>Óptica Vizar</span>
+  </div>
+
+  <div class="d-flex gap-1">
+    <a class="vizar-nav-link active" href="/monturas">
+      <i class="bi bi-box-seam me-1"></i> Monturas
+    </a>
+    <a class="vizar-nav-link" href="/clientes">
+      <i class="bi bi-people me-1"></i> Clientes
+    </a>
+    <a class="vizar-nav-link" href="/pedidos">
+      <i class="bi bi-receipt me-1"></i> Pedidos
+    </a>
+  </div>
+
+  <div class="ms-auto d-flex align-items-center gap-3">
+    <span class="text-muted small d-none d-md-inline">
+      <i class="bi bi-person-circle me-1"></i>{{ usuarioNombre }}
+    </span>
+    <button class="btn btn-outline-secondary btn-sm rounded-3" (click)="cerrarSesion()">
+      <i class="bi bi-box-arrow-right me-1"></i> Salir
+    </button>
+  </div>
+</nav>
+
+<div class="container pb-5" style="max-width: 1120px;">
+  <!-- Cabecera -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+      <h4 class="fw-bold mb-1" style="letter-spacing: -0.02em;">Inventario de Monturas</h4>
+      <p class="text-muted small mb-0">Gestiona modelos, códigos, precios y disponibilidad de stock.</p>
+    </div>
+    <button class="btn-vizar" (click)="abrirNuevo()">
+      <i class="bi bi-plus-lg me-1"></i> Nueva montura
+    </button>
+  </div>
+
+    <!-- Tarjetas KPI -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="vizar-card vizar-kpi p-3 d-flex align-items-center gap-3">
+        <div class="vizar-kpi-icon">
+          <i class="bi bi-eyeglasses"></i>
+        </div>
+        <div>
+          <div class="text-muted small">Modelos registrados</div>
+          <div class="fs-4 fw-bold lh-1">{{ totalModelos }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="vizar-card vizar-kpi p-3 d-flex align-items-center gap-3">
+        <div class="vizar-kpi-icon is-accent">
+          <i class="bi bi-box-seam"></i>
+        </div>
+        <div>
+          <div class="text-muted small">Unidades en stock</div>
+          <div class="fs-4 fw-bold lh-1">{{ unidadesTotales }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="vizar-card vizar-kpi p-3 d-flex align-items-center gap-3">
+        <div class="vizar-kpi-icon" [ngStyle]="stockBajo > 0 ? {'background-color': 'rgba(220, 38, 38, 0.1)', 'color': '#b91c1c'} : {}">
+          <i class="bi bi-exclamation-triangle"></i>
+        </div>
+        <div>
+          <div class="text-muted small">Stock bajo o agotado</div>
+          <div class="fs-4 fw-bold lh-1">{{ stockBajo }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="errorMensaje" class="alert alert-danger border-0 rounded-3 py-2 small">
+    <i class="bi bi-exclamation-circle me-1"></i>{{ errorMensaje }}
+  </div>
+  <div *ngIf="exitoMensaje" class="alert alert-success border-0 rounded-3 py-2 small">
+    <i class="bi bi-check-circle me-1"></i>{{ exitoMensaje }}
+  </div>
+
+  <!-- Formulario crear / editar -->
+  <div *ngIf="mostrarFormulario" class="vizar-card p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h6 class="fw-bold mb-0">
+        {{ editandoId ? 'Editar montura' : 'Registrar nueva montura' }}
+      </h6>
+      <button type="button" class="btn-close" (click)="cancelar()"></button>
+    </div>
+
+    <form (ngSubmit)="guardar()" class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label">Código</label>
+        <input
+          type="text"
+          class="form-control"
+          name="codigo"
+          [(ngModel)]="form.codigo"
+          placeholder="Ej. MON-001"
+          required
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Marca</label>
+        <input
+          type="text"
+          class="form-control"
+          name="marca"
+          [(ngModel)]="form.marca"
+          placeholder="Ej. Ray-Ban"
+          required
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Modelo</label>
+        <input
+          type="text"
+          class="form-control"
+          name="modelo"
+          [(ngModel)]="form.modelo"
+          placeholder="Ej. RB5154"
+          required
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Color</label>
+        <input
+          type="text"
+          class="form-control"
+          name="color"
+          [(ngModel)]="form.color"
+          placeholder="Ej. Negro mate"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Material</label>
+        <input
+          type="text"
+          class="form-control"
+          name="material"
+          [(ngModel)]="form.material"
+          placeholder="Ej. Acetato"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Género</label>
+        <select class="form-select" name="genero" [(ngModel)]="form.genero">
+          <option value="UNISEX">Unisex</option>
+          <option value="HOMBRE">Hombre</option>
+          <option value="MUJER">Mujer</option>
+          <option value="NINO">Niño</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Precio venta (S/)</label>
+        <input
+          type="number"
+          step="0.01"
+          min="0"
+          class="form-control"
+          name="precioVenta"
+          [(ngModel)]="form.precioVenta"
+          required
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Stock</label>
+        <input
+          type="number"
+          min="0"
+          class="form-control"
+          name="stock"
+          [(ngModel)]="form.stock"
+          required
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Stock mínimo</label>
+        <input
+          type="number"
+          min="0"
+          class="form-control"
+          name="stockMinimo"
+          [(ngModel)]="form.stockMinimo"
+        />
+      </div>
+      <div class="col-12 d-flex gap-2 justify-content-end pt-2">
+        <button type="button" class="btn btn-light border" (click)="cancelar()">Cancelar</button>
+        <button type="submit" class="btn-vizar-accent">
+          <i class="bi bi-check2 me-1"></i>{{ editandoId ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Buscador -->
+  <div class="vizar-card p-3 mb-3">
+    <form (ngSubmit)="cargarMonturas()" class="d-flex flex-wrap gap-2">
+      <div class="input-group flex-grow-1" style="min-width: 240px;">
+        <span class="input-group-text bg-white border-end-0 text-muted">
+          <i class="bi bi-search"></i>
+        </span>
+        <input
+          type="text"
+          class="form-control border-start-0"
+          name="busqueda"
+          [(ngModel)]="busqueda"
+          placeholder="Buscar por marca o modelo..."
+        />
+      </div>
+      <button type="submit" class="btn-vizar">Buscar</button>
+      <button type="button" class="btn btn-light border" (click)="limpiarBusqueda()">Limpiar</button>
+    </form>
+  </div>
+
+  <!-- Tabla -->
+  <div class="vizar-card overflow-hidden">
+    <div class="table-responsive">
+      <table class="table vizar-table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Marca / Modelo</th>
+            <th>Color / Material</th>
+            <th>Género</th>
+            <th class="text-end">Precio</th>
+            <th class="text-center">Stock</th>
+            <th class="text-end">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="cargando">
+            <td colspan="7" class="text-center py-5 text-muted">
+              <div class="spinner-border spinner-border-sm me-2"></div> Cargando monturas...
+            </td>
+          </tr>
+          <tr *ngIf="!cargando && monturas.length === 0">
+            <td colspan="7" class="text-center py-5 text-muted">
+              No hay monturas registradas con ese filtro.
+            </td>
+          </tr>
+          <tr *ngFor="let m of monturas">
+            <td class="text-muted small fw-semibold">{{ m.codigo || m.id }}</td>
+            <td>
+              <div class="fw-semibold">{{ m.marca }}</div>
+              <div class="text-muted small">{{ m.modelo }}</div>
+            </td>
+            <td>
+              <div>{{ m.color || '—' }}</div>
+              <div class="text-muted small">{{ m.material || '—' }}</div>
+            </td>
+            <td class="small">{{ m.genero || 'UNISEX' }}</td>
+            <td class="text-end fw-semibold">S/ {{ m.precioVenta | number:'1.2-2' }}</td>
+            <td class="text-center">
+              <span
+                [ngClass]="m.stock > (m.stockMinimo ?? 0) ? 'badge-soft-success' : 'badge-soft-danger'"
+                [title]="'Stock mínimo: ' + (m.stockMinimo ?? 0)"
+              >
+                {{ m.stock }} {{ m.stock === 1 ? 'ud.' : 'uds.' }}
+              </span>
+            </td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-light border me-1" title="Editar" (click)="editar(m)">
+                <i class="bi bi-pencil"></i>
+              </button>
+              <button class="btn btn-sm btn-light border text-danger" title="Eliminar" (click)="eliminar(m)">
+                <i class="bi bi-trash3"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

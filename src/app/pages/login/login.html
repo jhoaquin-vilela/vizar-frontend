@@ -1,0 +1,52 @@
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+  <div class="card shadow-sm border-0" style="width: 100%; max-width: 400px;">
+    <div class="card-body p-4">
+      <div class="text-center mb-4">
+        <h3 class="fw-bold mb-1">Óptica Vizar</h3>
+        <p class="text-muted small mb-0">Inicia sesión para gestionar pedidos e inventario</p>
+      </div>
+
+      <div *ngIf="errorMensaje" class="alert alert-danger py-2 small" role="alert">
+        {{ errorMensaje }}
+      </div>
+
+      <form (ngSubmit)="iniciarSesion()">
+        <div class="mb-3">
+          <label for="username" class="form-label">Usuario</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            class="form-control"
+            [(ngModel)]="username"
+            placeholder="Ej. admin"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Contraseña</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="form-control"
+            [(ngModel)]="password"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary w-100 mt-2"
+          [disabled]="cargando"
+        >
+          {{ cargando ? 'Ingresando...' : 'Ingresar' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

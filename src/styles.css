@@ -1,1 +1,199 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --vizar-bg: #f4f6f8;
+  --vizar-surface: #ffffff;
+  --vizar-border: #e2e8f0;
+  --vizar-text: #0f172a;
+  --vizar-muted: #64748b;
+  --vizar-primary: #1e293b;       /* Grafito oscuro */
+  --vizar-primary-hover: #0f172a;
+  --vizar-accent: #0f766e;        /* Verde petróleo sobrio */
+  --vizar-accent-soft: #f0fdfa;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--vizar-bg);
+  color: var(--vizar-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar minimalista */
+.vizar-navbar {
+  background-color: var(--vizar-surface);
+  border-bottom: 1px solid var(--vizar-border);
+  padding: 0.75rem 1.5rem;
+}
+
+.vizar-brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--vizar-text);
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vizar-nav-link {
+  color: var(--vizar-muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.vizar-nav-link:hover,
+.vizar-nav-link.active {
+  color: var(--vizar-text);
+  background-color: #f1f5f9;
+}
+
+/* Tarjetas limpias sin sombras pesadas */
+.vizar-card {
+  background-color: var(--vizar-surface);
+  border: 1px solid var(--vizar-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* Botones estilizados */
+.btn-vizar {
+  background-color: var(--vizar-primary);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-vizar:hover {
+  background-color: var(--vizar-primary-hover);
+  color: #fff;
+}
+
+.btn-vizar-accent {
+  background-color: var(--vizar-accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.btn-vizar-accent:hover {
+  background-color: #115e59;
+  color: #fff;
+}
+
+/* Inputs refinados */
+.form-control,
+.form-select {
+  border-color: var(--vizar-border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.08);
+}
+
+.form-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.35rem;
+}
+
+/* Tabla estilizada */
+.vizar-table thead th {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--vizar-muted);
+  font-weight: 600;
+  background-color: #f8fafc;
+  border-bottom: 1px solid var(--vizar-border);
+  padding: 0.85rem 1rem;
+}
+
+.vizar-table tbody td {
+  padding: 0.9rem 1rem;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.vizar-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Badges suaves (tipo pill) */
+.badge-soft-success {
+  background-color: #ecfdf5;
+  color: #047857;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+}
+
+.badge-soft-danger {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+}
+/* Modal de detalle / comprobante */
+.vizar-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1050;
+}
+
+.vizar-modal-card {
+  width: 100%;
+  max-width: 680px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+}
+
+/* Impresión limpia solo del comprobante */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #comprobante-print,
+  #comprobante-print * {
+    visibility: visible;
+  }
+
+  #comprobante-print {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    padding: 20px;
+    background: #ffffff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
